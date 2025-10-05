@@ -1,0 +1,414 @@
+<style>
+html {
+  font-family: glacial indifference;
+  color: rgb(104, 130, 104);
+}
+
+.my-bordered-div {
+    /* MODIFIED: Consistent vertical padding (20px) from Login page */
+    max-width: 400px; 
+    width: 100%; 
+    padding: 20px 30px; /* Reduced vertical padding for size consistency */
+    height: auto; 
+    display: block; 
+    margin-left: auto; 
+    margin-right: auto; 
+    
+    background-color: #ceeace;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center; 
+}
+
+.flex-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.div1, .div2 {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* NEW CSS for Image Aspect Ratio */
+.div1 img {
+  max-width: 150px; /* Max width for the image */
+  max-height: 100px; /* Max height for the image */
+  width: auto;       /* Maintain aspect ratio */
+  height: auto;      /* Maintain aspect ratio */
+  object-fit: contain; /* Prevents squishing and fits the image within the container */
+  display: block;
+}
+/* END NEW CSS */
+
+.div2 {
+    text-align: left;
+    align-items: flex-start;
+}
+
+.div2 h2 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.button-container {
+  display: flex;
+  gap: 5px; /* Reduced gap for seven buttons */
+  justify-content: center;
+  flex-wrap: nowrap; /* Forces buttons onto a single line */
+}
+
+.background {
+background-color: #688268;
+}
+
+.custom-button {
+  border-radius: 7px;
+  height: 30px;
+  flex-basis: 13%; /* Flexible width to fit 7 buttons */
+  min-width: 50px; 
+  width: auto; 
+  border: none;
+  background-color: white;
+  color: #688268;
+  font-family: glacial indifference;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.custom-button:hover {
+  background-color: #688268;
+  color: white;
+}
+
+.woo {
+  border-radius: 7px;
+  height: 30px;
+  width: 200px;
+  border: none;
+  background-color: #688268;
+  color: #ffffff;
+  font-family: glacial indifference;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  margin-bottom: 10px;
+}
+
+.woo:hover {
+  background-color: #ffffff;
+  color: #688268;
+}
+
+.custom-button2 {
+  margin-left: 0;
+  height: 100px;
+  width: 100%;
+  border: none;
+  background-color: white;
+  color: #688268;
+  font-family: glacial indifference;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  box-sizing: border-box;
+  margin-top: 10px;
+}
+
+.custom-button2:hover {
+  background-color: #688268;
+  color: white;
+}
+
+:focus {
+  outline: 0;
+  border-color: #2260ff;
+  box-shadow: 0 0 0 4px #b5cfbc; 
+}
+
+.mydict div {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+  justify-content: center;
+}
+
+.mydict input[type="radio"] {
+  clip: rect(0 0 0 0);
+  clip-path: inset(100%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.mydict input[type="radio"]:checked + span {
+  box-shadow: 0 0 0 0.0625em #00ed14;
+  background-color: #e1ffde;
+  z-index: 1;
+  color: #00ed14;
+}
+
+label span {
+  display: block;
+  cursor: pointer;
+  background-color: #fff;
+  padding: 0.375em .75em;
+  position: relative;
+  margin-left: .0625em;
+  box-shadow: 0 0 0 0.0625em #b5bfd9;
+  letter-spacing: .05em;
+  color: #3e4963;
+  text-align: center;
+  transition: background-color .5s ease;
+}
+
+label:first-child span {
+  border-radius: .375em 0 0 .375em;
+}
+
+label:last-child span {
+  border-radius: 0 .375em .375em 0;
+}
+</style>
+
+<br>
+
+<div class="my-bordered-div">
+    <h1 id="welcome-header">Loading...</h1>
+
+    <div class="button-container">
+      <button class="custom-button" onclick="filterInventory('Produce')">Produce</button>
+      <button class="custom-button" onclick="filterInventory('Dairy')">Dairy</button>
+      <button class="custom-button" onclick="filterInventory('Canned Goods')">Canned</button>
+      <button class="custom-button" onclick="filterInventory('Bakery')">Bakery</button>
+    </div>
+    <br>
+
+    <div class=""button-container">
+      <button class="custom-button" onclick="filterInventory('Expired')">Expired</button> 
+      <button class="custom-button" onclick="filterInventory('All')">All</button>
+      <button class="custom-button" onclick="sortInventory()">Sort</button>
+    <br>
+
+    
+    <div id="inventory-list">
+        </div>
+
+    <br>
+    <br>
+    <div class="button-container">
+        <div class="mydict">
+            <div>
+                <label>
+                    <input type="radio" name="radio" checked="">
+                    <span><a href="inventory-dashboard.html?id=251005"><img src="https://i.ibb.co/yFqWPS8f/home.png" width="20" height="20"></a></span>
+                </label>
+                <label>
+                    <input type="radio" name="radio">
+                    <span><a href="search-page.html"><img src="https://i.ibb.co/nM3VPrGM/magnifying-glass.png"width="20" height="20"></a></span>
+                </label>
+                <label>
+                    <input type="radio" name="radio">
+                    <span><a href="foodBankPage.html"><img src="https://i.ibb.co/hxsQLw09/heart.png" width="20" height="20"></a></span>
+                </label>
+                <label>
+                    <input type="radio" name="radio">
+                    <span><a href="addNewItemPage.html"><img src="https://i.ibb.co/XgGpBny/photo-camera-interface-symbol-for-button.png" width="20" height="20"></a></span>
+                </label>
+            </div>
+        </div>
+    </div>
+  </div>
+<script>
+    function getQueryParameter(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+
+    function getExpirationStatus(daysLeft) {
+        let status = '🟢';
+        let statusText = `in <strong>${daysLeft} days!</strong>`;
+
+        if (daysLeft < 0) {
+            status = '⚫';
+            statusText = '<strong>EXPIRED!</strong>';
+        } else if (daysLeft <= 3) {
+            status = '🔴';
+            statusText = `in <strong>${daysLeft} day${daysLeft !== 1 ? 's' : ''}!</strong>`;
+        } else if (daysLeft <= 7) {
+            status = '🟡';
+            statusText = `in <strong>${daysLeft} days!</strong>`;
+        } else if (daysLeft > 7) {
+             statusText = `in over <strong>${Math.floor(daysLeft / 7)} week${Math.floor(daysLeft / 7) > 1 ? 's' : ''}!</strong>`;
+        }
+
+        return { status, statusText, daysLeft };
+    }
+
+    // --- UPDATED getMockImage FUNCTION ---
+    function getMockImage(name) {
+        // Standardize the item name for case-insensitive keyword lookup
+        const nameKey = name.toLowerCase().trim();
+        let pathName = '';
+
+        // Match inventory item name to your specific local image filenames
+        if (nameKey.includes('black bean')) {
+            pathName = 'BlackBeansCan';
+        } else if (nameKey.includes('fuji apple')) {
+            pathName = 'FujiApple';
+        } else if (nameKey.includes('milk')) {
+            pathName = 'milk';
+        } else if (nameKey.includes('orange juice')) {
+            pathName = 'OrangeJuice';
+        } else if (nameKey.includes('strawberr')) { 
+            // Handles 'OrganicStrewberries' (note the spelling match to your file)
+            pathName = 'OrganicStrewberries';
+        } else if (nameKey.includes('salmon')) {
+            pathName = 'SalmonInCan';
+        } else if (nameKey.includes('sourdough') || nameKey.includes('bread')) {
+            pathName = 'Sourdough';
+        } else if (nameKey.includes('sparkling water')) {
+            // Note: Matches 'SparkelingWater' (note the spelling match to your file)
+            pathName = 'SparkelingWater';
+        } else if (nameKey.includes('avocado')) {
+            pathName = 'vocados';
+        } else if (nameKey.includes('yogurt')) {
+            pathName = 'Yogurt';
+        } else {
+            // Final fallback to the placeholder
+            return 'https://via.placeholder.com/150x100?text=' + name.replace(/\s/g, '+');
+        }
+
+        // Return the path using the correct filename and .png extension
+        // This assumes your images are in a folder named 'itemImages' relative to this HTML file.
+        return `./itemImages/${pathName}.png`;
+    }
+    // --- END getMockImage FUNCTION ---
+
+
+    function createFoodItemButton(item) {
+        const daysLeft = item.daysUntilExpiration;
+        const { status, statusText } = getExpirationStatus(daysLeft);
+        const imageSrc = getMockImage(item.name); 
+        const itemName = item.name; 
+
+        return `
+            <button class="custom-button2" data-category="${item.category}" data-daysleft="${daysLeft}" onclick="viewItemDetails('${itemName}')">
+                <div class="flex-container">
+                    <div class="div1"><img src="${imageSrc}"></div>
+                    <div class="div2">
+                        <h2>${itemName}</h2>
+                        ${status} will expire ${statusText}
+                        <br><small>(${item.category}) - Qty: ${item.quantity}</small>
+                    </div>
+                </div>
+            </button>
+        `;
+    }
+
+    async function loadCustomerInventory() {
+        const customerId = getQueryParameter('id');
+        const welcomeHeader = document.getElementById('welcome-header');
+        const inventoryContainer = document.getElementById('inventory-list');
+
+        if (!customerId) {
+            welcomeHeader.textContent = 'Error: No Customer ID provided.';
+            inventoryContainer.innerHTML = '<p>Please log in again.</p>';
+            return;
+        }
+
+        welcomeHeader.textContent = `Loading inventory for Customer ${customerId}...`; 
+        inventoryContainer.innerHTML = '<p>Loading inventory...</p>';
+
+        try {
+            const filePath = `./${customerId}.json`;
+            const response = await fetch(filePath);
+            
+            if (response.status === 404) {
+                welcomeHeader.textContent = `Hello Hackru!`;
+                inventoryContainer.innerHTML = '<p>No inventory file found for this ID.</p>';
+                return;
+            }
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}.`);
+            }
+
+
+            const inventory = await response.json(); 
+            
+            window.fullInventoryData = inventory;
+            
+            const userName = customerId === '73853787' ? 'EthanSmith70' : `Customer ${customerId}`;
+            welcomeHeader.textContent = `Hello HackRU!`; 
+
+            filterInventory('Active'); 
+
+        } catch (error) {
+            console.error('Failed to load inventory:', error);
+            inventoryContainer.innerHTML = `<p>Error loading data. Could not fetch ${customerId}.json. Ensure a local server is running.</p>`;
+        }
+    }
+    
+    function displayInventory(inventory, sortByWarning = false) {
+        const inventoryContainer = document.getElementById('inventory-list');
+        
+        if (inventory.length === 0) {
+            inventoryContainer.innerHTML = '<p>Your inventory is empty.</p>';
+            return;
+        }
+
+        let itemsToDisplay = [...inventory];
+
+        if (sortByWarning) {
+            itemsToDisplay.sort((a, b) => a.daysUntilExpiration - b.daysUntilExpiration);
+        }
+
+        inventoryContainer.innerHTML = '';
+
+        itemsToDisplay.forEach(item => {
+            const itemHtml = createFoodItemButton(item);
+            inventoryContainer.insertAdjacentHTML('beforeend', itemHtml);
+        });
+    }
+
+    function viewItemDetails(itemName) {
+        console.log(`Navigating to details for: ${itemName}`);
+    }
+
+    function sortInventory() {
+        if (!window.fullInventoryData) return;
+        const currentItems = window.fullInventoryData; 
+        displayInventory(currentItems, true);
+    }
+    
+    function filterInventory(category) {
+        if (!window.fullInventoryData) return;
+        
+        let filteredItems = [];
+
+        if (category === 'All') {
+            filteredItems = window.fullInventoryData;
+        } else if (category === 'Expired') {
+            filteredItems = window.fullInventoryData.filter(item => item.daysUntilExpiration < 0);
+        } else if (category === 'Active') {
+            filteredItems = window.fullInventoryData.filter(item => item.daysUntilExpiration >= 0);
+        } else {
+            filteredItems = window.fullInventoryData.filter(item => 
+                item.category === category && item.daysUntilExpiration >= 0
+            );
+        }
+            
+        displayInventory(filteredItems);
+    }
+
+    window.onload = loadCustomerInventory;
+</script>

@@ -1,0 +1,16 @@
+ChrisBrown69
+28848156
+--- ORDERS ---
+Black Beans Can, $1.34, Quantity: 4, Category: Canned Goods, Date: 2025-09-13
+Fuji Apples, $2.89, Quantity: 1, Category: Produce, Date: 2025-09-15
+Artisan Sourdough Loaf, $4.79, Quantity: 4, Category: Bakery, Date: 2025-09-05
+Artisan Sourdough Loaf, $4.44, Quantity: 2, Category: Bakery, Date: 2025-09-05
+Orange Juice Carton, $4.38, Quantity: 4, Category: Beverages, Date: 2025-10-02
+Yogurt (32oz), $6.35, Quantity: 4, Category: Dairy, Date: 2025-09-24
+Sparkling Water (12pk), $5.11, Quantity: 3, Category: Beverages, Date: 2025-09-03
+Orange Juice Carton, $4.92, Quantity: 3, Category: Beverages, Date: 2025-09-26
+Ripe Avocados, $1.70, Quantity: 3, Category: Produce, Date: 2025-09-28
+Yogurt (32oz), $5.88, Quantity: 1, Category: Dairy, Date: 2025-09-12
+Ripe Avocados, $1.71, Quantity: 2, Category: Produce, Date: 2025-10-04
+Milk Gallon (Whole), $4.27, Quantity: 1, Category: Dairy, Date: 2025-09-01
+Yogurt (32oz), $5.47, Quantity: 2, Category: Dairy, Date: 2025-10-02
